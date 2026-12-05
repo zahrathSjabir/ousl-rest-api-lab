@@ -69,6 +69,13 @@ jobs:
           exit-code: '0'
           severity: 'CRITICAL'
 
+      - name: Run tests
+        run: |
+          mvn test \
+            -Dspring.datasource.url=jdbc:postgresql://localhost:5432/testdb \
+            -Dspring.datasource.username=test \
+            -Dspring.datasource.password=test
+
       # Step 6: Configure AWS credentials
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v4

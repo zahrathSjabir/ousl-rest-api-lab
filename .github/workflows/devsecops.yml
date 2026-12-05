@@ -89,7 +89,7 @@ jobs:
       - name: Push Container Image to ECR
         env:
           ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
-          IMAGE_NAME: ousl_lab
+          IMAGE_NAME: ousl_lab_repo
         run: |
           docker tag ousl_lab:${{ github.sha }} \
             $ECR_REGISTRY/$IMAGE_NAME:${{ github.sha }}

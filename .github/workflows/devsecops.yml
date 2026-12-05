@@ -30,6 +30,7 @@ jobs:
 
       # Step 3: SonarCloud SAST scan
       - name: SonarCloud SAST Scan
+        working-directory: ./ousl-lab
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}

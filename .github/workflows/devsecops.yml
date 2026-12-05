@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: ousl-lab
+        working-directory: ousl_lab
 
     steps:
       # Step 1: Get source code
@@ -30,7 +30,7 @@ jobs:
 
       # Step 3: SonarCloud SAST scan
       - name: SonarCloud SAST Scan
-        working-directory: ./ousl-lab
+        working-directory: ./ousl_lab
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
@@ -44,7 +44,7 @@ jobs:
       # Step 4: Build Docker image
       - name: Build Container
         run: |
-          docker build -t ousl-lab:${{ github.sha }} ./ousl-lab
+          docker build -t ousl-lab:${{ github.sha }} ./ousl_lab
 
       # Step 5: Trivy image scan
       - name: Aqua Security Trivy Scan

@@ -3,7 +3,7 @@ server:
 
 spring:
   datasource:
-    url: spring.datasource.url=jdbc:postgresql://localhost:5432/ousl_lab_db?sslmode=disable
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/ousl_lab_db?sslmode=disable}
     username: ${DB_USER:postgres}
     password: ${DB_PASS:OuslCloudoCompLab2026!}
     driver-class-name: org.postgresql.Driver
@@ -12,6 +12,7 @@ spring:
     hibernate:
       ddl-auto: update
     show-sql: true
+    open-in-view: false
 
 management:
   endpoints:

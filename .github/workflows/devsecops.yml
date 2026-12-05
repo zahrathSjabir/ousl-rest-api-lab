@@ -44,7 +44,7 @@ jobs:
       # Step 4: Build Docker image
       - name: Build Container
         run: |
-          docker build -t ousl-lab:${{ github.sha }} .
+          docker build -t ousl-lab:${{ github.sha }} ./ousl-lab
 
       # Step 5: Trivy image scan
       - name: Aqua Security Trivy Scan

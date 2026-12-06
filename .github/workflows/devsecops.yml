@@ -54,6 +54,7 @@ jobs:
             -Dsonar.projectKey=zahrathSjabir_ousl-rest-api-lab \
             -Dsonar.organization=zahrathsjabir \
             -Dsonar.host.url=https://sonarcloud.io
+            -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml
 
       # Step 4: Build Docker image
       - name: Build Container

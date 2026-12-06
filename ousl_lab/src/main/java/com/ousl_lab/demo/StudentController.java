@@ -1,4 +1,3 @@
-
 package com.ousl_lab.demo;
 
 import org.springframework.http.HttpStatus;
@@ -19,7 +18,15 @@ public class StudentController {
     // Register a new student
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Student addStudent(@RequestBody Student student) {
+    public Student addStudent(@RequestBody StudentRequest request) {
+
+        Student student = new Student(
+                request.getStudentId(),
+                request.getName(),
+                request.getEmail(),
+                request.getCourse()
+        );
+
         return studentService.addStudent(student);
     }
 
@@ -39,7 +46,15 @@ public class StudentController {
     @PutMapping("/{id}")
     public Student updateStudent(
             @PathVariable Long id,
-            @RequestBody Student student) {
+            @RequestBody StudentRequest request) {
+
+        Student student = new Student(
+                request.getStudentId(),
+                request.getName(),
+                request.getEmail(),
+                request.getCourse()
+        );
+
         return studentService.updateStudent(id, student);
     }
 

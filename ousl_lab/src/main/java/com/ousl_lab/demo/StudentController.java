@@ -21,10 +21,10 @@ public class StudentController {
     public Student addStudent(@RequestBody StudentRequest request) {
 
         Student student = new Student(
-                request.getStudentId(),
-                request.getName(),
-                request.getEmail(),
-                request.getCourse()
+                request.studentId(),
+                request.name(),
+                request.email(),
+                request.course()
         );
 
         return studentService.addStudent(student);
@@ -49,10 +49,10 @@ public class StudentController {
             @RequestBody StudentRequest request) {
 
         Student student = new Student(
-                request.getStudentId(),
-                request.getName(),
-                request.getEmail(),
-                request.getCourse()
+                request.studentId(),
+                request.name(),
+                request.email(),
+                request.course()
         );
 
         return studentService.updateStudent(id, student);
